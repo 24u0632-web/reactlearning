@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Survey</title>
+</head>
+<body style="font-family: Arial; background-color: #f2f2f2;">
+
+  <h2 style="text-align:center; color: #0073e6;">Product Purchase Survey</h2>
+  <p style="text-align:center;">Please give your feedback about the product you bought.</p>
+
+  <form style="width: 300px; margin: auto; background: white; padding: 20px; border-radius: 8px;">
+    <label>Your Name:</label><br>
+    <input type="text" id="name" style="width:100%;" required><br><br>
+
+    <label>Product Name:</label><br>
+    <input type="text" id="product" style="width:100%;" required><br><br>
+
+    <label>How do you rate our product?</label><br>
+    <select id="rating" style="width:100%;">
+      <option>Excellent</option>
+      <option>Good</option>
+      <option>Average</option>
+      <option>Poor</option>
+    </select><br><br>
+
+    <label>Any Suggestions?</label><br>
+    <textarea id="suggestion" rows="3" style="width:100%;"></textarea><br><br>
+
+    <button type="button" onclick="showData()" style="background-color:#0073e6;color:white;padding:8px 16px;border:none;border-radius:5px;">Submit</button>
+  </form>
+
+  <div id="output" style="width: 300px; margin: 20px auto; background: #fff; padding: 15px; border-radius: 8px; display:none;"></div>
+
+  <div style="width: 300px; margin: 20px auto; background: #fff; padding: 15px; border-radius: 8px;">
+    <h3>User Opinion (After 2 Months)</h3>
+    <p><b>Ravi Kumar:</b> “I’ve used this product for two months now. It’s durable and worth the price. 
+    I’m happy with the performance.”</p>
+  </div>
+
+  <div style="width: 300px; margin: 20px auto; background: #fff; padding: 15px; border-radius: 8px;">
+    <h3>Company Sales Report</h3>
+    <p><b>Before Improvement:</b> 2000 units/month</p>
+    <p><b>After Improvement:</b> 3500 units/month</p>
+  </div>
+
+  <script>
+    function showData() {
+      let name = document.getElementById("name").value;
+      let product = document.getElementById("product").value;
+      let rating = document.getElementById("rating").value;
+      let suggestion = document.getElementById("suggestion").value;
+
+      let result = `
+        <h3>Survey Result</h3>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Product:</b> ${product}</p>
+        <p><b>Rating:</b> ${rating}</p>
+        <p><b>Suggestion:</b> ${suggestion}</p>
+        <p>Thank you for your feedback!</p>
+      `;
+
+      document.getElementById("output").innerHTML = result;
+      document.getElementById("output").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
